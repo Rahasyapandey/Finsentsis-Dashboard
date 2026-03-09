@@ -1,3 +1,4 @@
+%%writefile app_fixed.py
 import streamlit as st
 import pandas as pd
 import plotly.express as px
@@ -24,16 +25,6 @@ st.markdown("""
     .stApp {
         background: radial-gradient(circle at 100% 0%, #1a1f2c, #0d1117);
         font-family: 'Space Grotesk', sans-serif;
-    }
-    
-    /* Glass morphism effect for containers */
-    .glass-container {
-        background: rgba(255, 255, 255, 0.05);
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(56, 189, 248, 0.2);
-        border-radius: 24px;
-        padding: 1.5rem;
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
     }
     
     /* Header styling */
@@ -155,39 +146,6 @@ st.markdown("""
     .sidebar-menu-item.active {
         background: linear-gradient(135deg, #38bdf8, #818cf8);
         color: white;
-    }
-    
-    /* Status indicators */
-    .status-badge {
-        padding: 0.25rem 0.75rem;
-        border-radius: 20px;
-        font-size: 0.85rem;
-        font-weight: 600;
-        display: inline-block;
-    }
-    
-    .status-critical {
-        background: rgba(239, 68, 68, 0.2);
-        color: #f87171;
-        border: 1px solid rgba(239, 68, 68, 0.3);
-    }
-    
-    .status-high {
-        background: rgba(245, 158, 11, 0.2);
-        color: #fbbf24;
-        border: 1px solid rgba(245, 158, 11, 0.3);
-    }
-    
-    .status-medium {
-        background: rgba(234, 179, 8, 0.2);
-        color: #facc15;
-        border: 1px solid rgba(234, 179, 8, 0.3);
-    }
-    
-    .status-low {
-        background: rgba(34, 197, 94, 0.2);
-        color: #4ade80;
-        border: 1px solid rgba(34, 197, 94, 0.3);
     }
     
     /* Live indicator */
@@ -460,7 +418,7 @@ def main():
         st.markdown('<div class="chart-container">', unsafe_allow_html=True)
         st.markdown('<div class="chart-title">📊 RISK SENSITIVITY MATRIX</div>', unsafe_allow_html=True)
         
-        # Risk matrix data
+        # Risk matrix data - FIXED VERSION without colorbar issues
         risk_levels = ['Critical (L1)', 'High (L2)', 'Medium (L3)', 'Low (L4)']
         risk_values = [region_data['fine_distribution'][0] * 2.5, 
                       region_data['fine_distribution'][1] * 2, 
@@ -475,12 +433,7 @@ def main():
             marker=dict(
                 color=risk_values,
                 colorscale='RdYlGn_r',
-                showscale=True,
-                colorbar=dict(
-                    title="Risk Score",
-                    titleside="right",
-                    tickfont=dict(color='#e2e8f0')
-                )
+                showscale=False  # CHANGED: Set to False to avoid colorbar issues
             ),
             text=[f"{v:.0f}" for v in risk_values],
             textposition='outside',
