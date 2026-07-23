@@ -670,22 +670,5 @@ def main():
         </div>
         """, unsafe_allow_html=True)
 
-    # ============== FOOTER ==============
-    st.markdown("""
-    <div class="footer">
-        <div style="margin-bottom: 1rem;">
-            <span style="color: #38bdf8; font-weight: 600;">FINSENTSIS</span> Intelligence Platform
-        </div>
-        <div style="display: flex; justify-content: center; gap: 2rem;">
-            <span style="color: #64748b;">© 2026 FINSENTSIS. All rights reserved.</span>
-            <span style="color: #38bdf8;">●</span>
-            <span style="color: #64748b;">Data refreshed in real-time</span>
-            <span style="color: #38bdf8;">●</span>
-            <span style="color: #64748b;">v2.4.0</span>
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
 
-# Run the main function
-if __name__ == "__main__":
-    main()
+
